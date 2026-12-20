@@ -1,10 +1,10 @@
-# 🚀 How to Upgrade to Python 3.10 on macOS (No sudo, 42-friendly)
+# Python 3.10 on macOS without sudo
 
-This guide shows how to install **Python 3.10.13** on macOS **without sudo**, even on **macOS 10.15 (Catalina)** and behind school / proxy networks.
+A script and notes for installing Python 3.10.13 with `pyenv` on a machine where you have no administrator rights, such as a school computer.
 
----
+![macOS](https://img.shields.io/badge/macOS-000000?logo=apple&logoColor=white) ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 
-## ✅ Prerequisites
+## Prerequisites
 
 * macOS (Intel or Apple Silicon)
 
@@ -16,7 +16,7 @@ brew --version
 
 ---
 
-## 🧩 Step 1: Install pyenv (user-only)
+## Step 1: Install pyenv (user-only)
 
 ```bash
 curl https://pyenv.run | bash
@@ -45,7 +45,7 @@ pyenv --version
 
 ---
 
-## 🛠 Step 2: Install required libraries (no sudo)
+## Step 2: Install required libraries (no sudo)
 
 ```bash
 brew install readline openssl@1.1
@@ -53,7 +53,7 @@ brew install readline openssl@1.1
 
 ---
 
-## 🔥 Step 3: Install Python 3.10 (SSL-safe method)
+## Step 3: Install Python 3.10 (SSL-safe method)
 
 ```bash
 env \
@@ -62,12 +62,12 @@ env \
   pyenv install 3.10.13
 ```
 
-⚠️ You may see a warning about `_lzma`.
+You may see a warning about `_lzma`.
 This is **normal and safe to ignore**.
 
 ---
 
-## 🎯 Step 4: Set Python 3.10 as default
+## Step 4: Set Python 3.10 as default
 
 ```bash
 pyenv global 3.10.13
@@ -76,7 +76,7 @@ pyenv rehash
 
 ---
 
-## ✅ Step 5: Verify
+## Step 5: Verify
 
 ```bash
 which python
@@ -95,12 +95,17 @@ If `python` still shows **2.7**, restart your terminal or re-source `.zshrc`.
 
 ---
 
-## 🧠 Notes
+## Notes
 
 * No sudo required
 * Works on macOS 10.15
 
----
+## Script
 
-## 🏁 Done!
+`install.sh` runs the same steps. It needs Homebrew, appends the `pyenv` setup to `~/.zshrc` and makes 3.10.13 your global version. Read it before running it.
 
+```bash
+git clone https://github.com/boughatat911/_Python.git
+cd _Python
+bash install.sh
+```
